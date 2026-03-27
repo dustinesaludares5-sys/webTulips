@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iloveyouusomuchhh babyy!!</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial,sans-serif; }
+
+body {
+    height:100vh;
+    background: radial-gradient(circle at top, #02141c, #000);
+    overflow:hidden;
+    color:white;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+/* Fade-in */
+body.show { opacity:1; }
+
+/* MAIN MESSAGE */
+.container {
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+    z-index:2;
+}
+
+h1.message {
+    font-size:15px;
+    letter-spacing:12px;
+    animation: glowText 2s infinite alternate;
+    color:pink;
+}
+
+@keyframes glowText {
+    0% { color: rgba(255,255,255,0.2); }
+    100% { color: #ff9de6; text-shadow: 0 0 20px #ff9de6, 0 0 40px #ff9de6; }
+}
+
+/* 💖 HEARTS */
+.heart { position:absolute; width:20px; height:20px; background:pink; transform:rotate(45deg); animation:explode 1s forwards; }
+.heart::before, .heart::after { content:""; position:absolute; width:20px; height:20px; background:pink; border-radius:50%; }
+.heart::before { top:-10px; }
+.heart::after { left:-10px; }
+@keyframes explode { 0% { opacity:1; transform:translate(0,0) scale(1) rotate(45deg);} 100% { opacity:0; transform:translate(var(--x),var(--y)) scale(0.5) rotate(45deg);} }
+
+/* 🌸 PETALS */
+.petals span {
+    position:absolute;
+    width:12px; height:16px;
+    background:pink; border-radius:50%;
+    opacity:0.8;
+    animation-name:fall;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity:0;}
+    20% { opacity:1;}
+    100% { transform: translateY(100vh) translateX(50px) rotate(360deg); opacity:0;}
+}
+
+/* 🌟 FIREFLIES */
+.fireflies span {
+    position:absolute;
+    width:8px; height:8px;
+    background:#8affc1; border-radius:50%;
+    box-shadow:0 0 15px #8affc1;
+    animation: floatUp linear infinite, flicker 2s infinite alternate;
+}
+@keyframes floatUp { 0% { transform:translateY(0); opacity:0;} 20% { opacity:1;} 100% { transform:translateY(-300px) translateX(30px); opacity:0;} }
+@keyframes flicker { from {opacity:0.5;} to {opacity:1;} }
+
+/* 🌷 TULIPS */
+.tulip { position:absolute; bottom:0; width:40px; height:200px; transform-origin:bottom center; animation:sway 4s ease-in-out infinite; }
+.t1 { left:30%; }
+.t2 { left:50%; }
+.t3 { left:70%; }
+.stem { position:absolute; bottom:0; left:50%; width:8px; height:140px; background:#2ecc71; transform:translateX(-50%);}
+.petal { position:absolute; width:36px; height:40px; background:pink; border-radius:50% 50% 0 0; top:0; box-shadow:0 0 20px pink; }
+.left { left:-18px;} .center { left:0;} .right { left:18px;}
+@keyframes sway { 0% { transform:rotate(0deg);} 50% { transform:rotate(6deg);} 100% { transform:rotate(0deg);} }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="message">iloveyouusomuchhh babyy!!</h1>
+</div>
+
+<!-- Petals container -->
+<div class="petals"></div>
+
+<!-- Fireflies container -->
+<div class="fireflies"></div>
+
+<!-- Tulips -->
+<div class="tulip t1">
+    <div class="stem"></div>
+    <div class="petal left"></div>
+    <div class="petal center"></div>
+    <div class="petal right"></div>
+</div>
+<div class="tulip t2">
+    <div class="stem"></div>
+    <div class="petal left"></div>
+    <div class="petal center"></div>
+    <div class="petal right"></div>
+</div>
+<div class="tulip t3">
+    <div class="stem"></div>
+    <div class="petal left"></div>
+    <div class="petal center"></div>
+    <div class="petal right"></div>
+</div>
+
+<script>
+// Fade-in
+window.addEventListener('load', () => {
+    document.body.classList.add('show');
+
+    // Exploding hearts
+    for(let i=0;i<30;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        let x=(Math.random()-0.5)*400+"px";
+        let y=(Math.random()-0.5)*400+"px";
+        heart.style.setProperty("--x",x);
+        heart.style.setProperty("--y",y);
+        heart.style.left="50%";
+        heart.style.top="50%";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+    }
+
+    // Create falling petals
+    const petalsContainer = document.querySelector('.petals');
+    for(let i=0;i<20;i++){
+        let petal = document.createElement("span");
+        petal.style.left = Math.random()*100 + "vw"; // random horizontal start
+        petal.style.animationDuration = (5 + Math.random()*5) + "s"; // random duration 5-10s
+        petalsContainer.appendChild(petal);
+    }
+
+    // Create floating fireflies
+    const firefliesContainer = document.querySelector('.fireflies');
+    for(let i=0;i<10;i++){
+        let firefly = document.createElement("span");
+        firefly.style.left = Math.random()*100 + "vw";
+        firefly.style.bottom = Math.random()*50 + "px";
+        firefly.style.animationDuration = (3 + Math.random()*3) + "s"; // 3-6s
+        firefliesContainer.appendChild(firefly);
+    }
+});
+</script>
+
+</body>
+</html>
